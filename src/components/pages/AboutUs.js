@@ -1,106 +1,122 @@
-import React from "react";
+import React, { useRef } from "react";
 import "./AboutUs.css";
+import "../home/home.css";
+import PageHero from "../PageHero";
 import Certifications from "../Certifications";
+import { Units, CTA } from "../home/Closing";
+import { useReveals } from "../../motion";
+import { Split, ScrubWords } from "../../motion/Split";
 
-const AboutUs = () => {
+const WHY = [
+  { t: "Quality products", d: "Board and boxes tested to your specification, every batch." },
+  { t: "Timely deliveries", d: "Three plants and in-house machinery keep lead times short." },
+  { t: "Competitive rates", d: "Scale and automation, passed on as fair pricing." },
+  { t: "Reliability", d: "Nearly three decades of long-term customer relationships." },
+  { t: "Professionalism", d: "Clear communication from enquiry to dispatch." },
+];
+
+const TEAM = [
+  { name: "I Srinivas Rao", role: "Managing Director" },
+  { name: "I Sai Teja", role: "Managing Director" },
+  { name: "I Siva Teja", role: "Marketing Representative" },
+];
+
+export default function AboutUs() {
+  const ref = useRef(null);
+  useReveals(ref);
+
   return (
-    <article className="about-us">
-      <div className="content-container">
-        <header className="about-header">
-          <h1 className="about-title">About Us</h1>
-        </header>
+    <article ref={ref} className="about">
+      <PageHero
+        eyebrow="About us"
+        title={"Corrugation,\n*perfected since 1997.*"}
+        img="/images/page-about.jpg"
+      />
 
-        <section className="about-intro">
-          <p>
-            Welcome to <span className="brand-highlight">SRI MARUTI PACKAGINGS</span>, where we
-            are committed to delivering exceptional products and services.
+      <section className="section">
+        <div className="container about__intro">
+          <p className="eyebrow">Our story</p>
+          <ScrubWords
+            className="manifesto__text"
+            text="We are a corrugated box manufacturer known for quality, service and on-time delivery. Our aim is simple: understand what each customer ships, and recommend the packaging that protects it best."
+          />
+          <p className="lead" data-reveal>
+            As members of the corrugation association, we stay close to new innovations and product standards in the
+            industry — and bring them to every order.
           </p>
-          <p>
-            We are glad to introduce ourself, which is a corrugated boxes
-            manufacturing firm since 1997. The products of our company enjoy
-            excellent reputation for its quality and we are reputed for our
-            services and timely deliveries. Our main objective is to maintain the
-            customer expectations and to make sure that the customer is happy by
-            suggesting them with the product according to their needs. And we are
-            a member of the corrugation association, who helps us with the
-            knowledge of various new innovations and product standards in the
-            industry.
-          </p>
-        </section>
+        </div>
+      </section>
 
-        <section className="about-units">
-          <h2>Our Units</h2>
-          <div className="unit-list">
-            <div className="unit-item">
-              <h3>Unit-1</h3>
-              <p>Sri Maruti Packagings - Hyderabad - Est. 1997 (1200 Tons/month)</p>
-            </div>
-            <div className="unit-item">
-              <h3>Unit-2</h3>
-              <p>Sri Maruti Corrugators - Hyderabad - Est. 2015 (500 Tons/month)</p>
-            </div>
-            <div className="unit-item">
-              <h3>Unit-3</h3>
-              <p>Sri I S Packaging Industries - Rajahmundry - Est. 2023 (2000 Tons/month)</p>
+      <section className="section section--light">
+        <div className="container about__mission">
+          <div>
+            <p className="eyebrow">Our mission</p>
+            <Split className="h2" text={"Expand steadily.\n*Automate everything.*"} />
+          </div>
+          <p className="lead muted" data-reveal>
+            Sri Maruti Packagings is on a mission to expand gradually and automate the entire production workflow — to
+            give our customers top-of-the-line, fault-resistant products.
+          </p>
+        </div>
+      </section>
+
+      <Units />
+
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Why choose us</p>
+              <Split className="h2" text={"Five reasons\n*customers stay.*"} />
             </div>
           </div>
-        </section>
+          <ol className="why" data-reveal="stagger">
+            {WHY.map((w, i) => (
+              <li key={w.t}>
+                <span>0{i + 1}</span>
+                <h3>{w.t}</h3>
+                <p className="muted">{w.d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-        <section aria-labelledby="mission-heading" className="about-mission">
-          <h2 id="mission-heading">OUR MISSION</h2>
-          <p>
-            <span className="brand-highlight">SRI MARUTI PACKAGINGS</span> is on a
-            mission to expand gradually and automate the entire production
-            workflow to provide our customers with top-of-the-line and
-            fault-resistant products.
-          </p>
-        </section>
-
-        <section aria-labelledby="why-choose-us-heading" className="about-choose">
-          <h2 id="why-choose-us-heading">WHY CHOOSE US?</h2>
-          <div className="choose-grid">
-            <div className="choose-item">✅ &nbsp; Quality Products</div>
-            <div className="choose-item">✅ &nbsp; Timely Deliveries</div>
-            <div className="choose-item">✅ &nbsp; Competitive Rates</div>
-            <div className="choose-item">✅ &nbsp; Reliability</div>
-            <div className="choose-item">✅ &nbsp; Professionalism</div>
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Certified quality</p>
+              <Split className="h2" text={"Audited.\n*Accredited.*"} />
+            </div>
           </div>
-        </section>
-
-        <section aria-label="Certifications" className="about-certifications">
           <Certifications />
-        </section>
+        </div>
+      </section>
 
-        <section aria-labelledby="team-heading" className="about-team">
-          <h2 id="team-heading">OUR TEAM</h2>
-          <div className="team-grid">
-            <div className="member-profile">
-              <div className="member-image">
-                <img src="images/profilePic.webp" alt="I Srinivas Rao, Managing Director" onError={(e) => { e.target.style.display = 'none' }} />
-                {/* Fallback or placeholder handling could be better but sticking to image presence check */}
-              </div>
-              <h3>I SRINIVAS RAO</h3>
-              <p>Managing Director</p>
-            </div>
-            <div className="member-profile">
-              <div className="member-image">
-                <img src="images/profilePic.webp" alt="I Sai Teja, Managing Director" onError={(e) => { e.target.style.display = 'none' }} />
-              </div>
-              <h3>I SAI TEJA</h3>
-              <p>Managing Director</p>
-            </div>
-            <div className="member-profile">
-              <div className="member-image">
-                <img src="images/profilePic.webp" alt="I Siva Teja, Marketing Representative" onError={(e) => { e.target.style.display = 'none' }} />
-              </div>
-              <h3>I SIVA TEJA</h3>
-              <p>Marketing Representative</p>
+      <section className="section section--light">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Leadership</p>
+              <Split className="h2" text={"The people\n*behind the box.*"} />
             </div>
           </div>
-        </section>
-      </div>
+          <div className="team" data-reveal="stagger">
+            {TEAM.map((m) => (
+              <div className="member" key={m.name}>
+                <div className="member__img">
+                  <img src="/images/profilePic.webp" alt={`${m.name}, ${m.role}`} loading="lazy" />
+                </div>
+                <h3>{m.name}</h3>
+                <p className="muted">{m.role}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CTA />
     </article>
   );
-};
-
-export default AboutUs;
+}

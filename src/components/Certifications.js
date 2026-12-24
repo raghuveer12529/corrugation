@@ -1,47 +1,27 @@
-import React from 'react';
-import './Certifications.css';
+import React from "react";
+import "./sections.css";
+import { certifications } from "../data/content";
 
-function Certifications() {
-    return (
-        <div className='certifications-container'>
-            <h2 className='certifications-heading'>Our Certifications</h2>
-            <div className='certifications-wrapper'>
-                <div className='certification-item'>
-                    <img
-                        src='/images/certifications/iso-9001.jpg'
-                        alt='ISO 14001 Certified'
-                        className='certification-image'
-                    />
-                    <p className='certification-text'>ISO 9001:2015 Certified</p>
-                </div>
-                <div className='certification-item'>
-                    <img
-                        src='/images/certifications/cert-iso-45001.jpg'
-                        alt='ISO 45001 Certified'
-                        className='certification-image'
-                    />
-                    <p className='certification-text'>ISO 14001 Certified</p>
-                </div>
-                <div className='certification-item'>
-                    <img
-                        src='/images/certifications/cert-iso-14001.png'
-                        alt='ISO 14001 Certified'
-                        className='certification-image'
-                    />
-                    <p className='certification-text'>ISO 45001 Certified</p>
-                </div>
-                
-                <div className='certification-item'>
-                    <img
-                        src='/images/certifications/iatf.png'
-                        alt='IATF 16949:2016 Certified'
-                        className='certification-image'
-                    />
-                    <p className='certification-text'>IATF 16949:2016 Certified</p>
-                </div>
+/** Certificate badges that flip over on hover/focus to explain what each standard covers. */
+export default function Certifications() {
+  return (
+    <div className="certs" data-reveal="stagger">
+      {certifications.map((c) => (
+        <div className="cert" key={c.title} tabIndex={0}>
+          <div className="cert__inner">
+            <div className="cert__front">
+              <img src={c.img} alt={`${c.title} certificate`} loading="lazy" />
+              <h3>{c.title}</h3>
+              <p>{c.area}</p>
             </div>
+            <div className="cert__back">
+              <span className="eyebrow">{c.area}</span>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </div>
+          </div>
         </div>
-    );
+      ))}
+    </div>
+  );
 }
-
-export default Certifications;

@@ -1,188 +1,162 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import "./ContactUs.css";
+import { useReveals } from "../motion";
+import { Split } from "../motion/Split";
+import Magnetic from "../motion/Magnetic";
+import { units, contact } from "../data/content";
 
-const ContactUs = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    companyName: "",
-    phone: "",
-    description: "",
-    specifications: "",
-    quantity: "",
-    measurement: "",
-  });
-  const [loading, setLoading] = useState(false); // Loading state
+const EMPTY = {
+  name: "",
+  companyName: "",
+  phone: "",
+  email: "",
+  description: "",
+  specifications: "",
+  quantity: "",
+  measurement: "",
+};
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+const FIELDS = [
+  { name: "name", label: "Your name", half: true },
+  { name: "companyName", label: "Company name", half: true },
+  { name: "phone", label: "Phone", type: "tel", half: true },
+  { name: "email", label: "Email", type: "email", half: true },
+  { name: "description", label: "Describe the box you need", textarea: true },
+  { name: "specifications", label: "Specifications (GSM / BF / BS)", half: true },
+  { name: "measurement", label: "Measurements in mm (L × W × H)", half: true },
+  { name: "quantity", label: "Quantity", hint: "MOQ: 1,000 pcs for 5 ply · 2,500 pcs for 3 ply" },
+];
 
-  const Spinner = () => (
-    <div className="loading-overlay">
-      <div className="spinner"></div>
-    </div>
-  );
+export default function ContactUs() {
+  const ref = useRef(null);
+  useReveals(ref);
+  const [formData, setFormData] = useState(EMPTY);
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null); // "ok" | "error" | null
+
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true); // Start loading
+    setLoading(true);
+    setStatus(null);
 
     const data = {
       to: process.env.REACT_APP_EMAIL,
       subject: `"Request for quotation from ${formData.companyName}"`,
-      from: formData ? formData.email : "",
+      from: formData.email,
       text: `
-      Name : ${formData ? formData.name : ""}
-      Company Name : ${formData ? formData.companyName : ""}
-      Email : ${formData ? formData.email : ""}
-      Phone Number : ${formData ? formData.phone : ""}
-      Description : ${formData ? formData.description : ""}
-      Specifications : ${formData ? formData.specifications : ""}
-      Quantity : ${formData ? formData.quantity : ""}
-      Measurement : ${formData ? formData.measurement : ""}
+      Name : ${formData.name}
+      Company Name : ${formData.companyName}
+      Email : ${formData.email}
+      Phone Number : ${formData.phone}
+      Description : ${formData.description}
+      Specifications : ${formData.specifications}
+      Quantity : ${formData.quantity}
+      Measurement : ${formData.measurement}
       `,
     };
 
     try {
-      const response = await fetch(
-        `${process.env.REACT_APP_BASE_URL}/send-email`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(data), // Convert data to JSON string
-        }
-      );
-
+      const response = await fetch(`${process.env.REACT_APP_BASE_URL}/send-email`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
       if (response.ok) {
-        setLoading(false)
-        alert("Email sent successfully");
-        setFormData({
-          name: "",
-          email: "",
-          companyName: "",
-          phone: "",
-          description: "",
-          specifications: "",
-          quantity: "",
-          measurement: "",
-        })
+        setStatus("ok");
+        setFormData(EMPTY);
       } else {
-        alert("Failed to send email");
-        setLoading(false)
+        setStatus("error");
       }
-      console.log(response);
     } catch (error) {
       console.error(error.message);
+      setStatus("error");
     } finally {
-      setLoading(false); // Stop loading
+      setLoading(false);
     }
   };
 
   return (
-    <div className="contact-us">
-      <div className="form-container">
-        <h1>PLEASE ENTER DETAILS</h1>
-        <form onSubmit={handleSubmit}>
-          <label htmlFor="name">Name:</label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            required
-          />
+    <div className="contact" ref={ref}>
+      <div className="container contact__grid">
+        <aside className="contact__info">
+          <p className="eyebrow">Get a quote</p>
+          <Split as="h1" className="display contact__title" text={"Let's talk\n*packaging.*"} />
+          <p className="lead" data-reveal>
+            Share what you ship and we'll come back with the right board, construction and price — usually within one
+            working day.
+          </p>
 
-          <label htmlFor="companyName">Company Name:</label>
-          <input
-            type="text"
-            id="companyName"
-            name="companyName"
-            value={formData.companyName}
-            onChange={handleChange}
-            required
-          />
-          
-          <label htmlFor="phone">Phone:</label>
-          <input
-            type="text"
-            id="phone"
-            name="phone"
-            value={formData.phone}
-            onChange={handleChange}
-            required
-          />
-
-          <label htmlFor="email">Email:</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
-
-          <label htmlFor="description">Description of Box:</label>
-          <textarea
-            id="description"
-            name="description"
-            value={formData.description}
-            onChange={handleChange}
-            required
-          ></textarea>
-
-          <label htmlFor="specifications">Specifications (GMS/BF/BS):</label>
-          <input
-            type="text"
-            id="specifications"
-            name="specifications"
-            value={formData.specifications}
-            onChange={handleChange}
-            required
-          />
-
-          <label htmlFor="quantity">Quantity: (MOQ is 1000 no's for 5PLY and 2500 no's for 3PLY)</label>
-          <input
-            type="text"
-            id="quantity"
-            name="quantity"
-            value={formData.quantity}
-            onChange={handleChange}
-            required
-          />
-
-          <label htmlFor="measurement">Measurement in mm:</label>
-          <input
-            type="text"
-            id="measurement"
-            name="measurement"
-            value={formData.measurement}
-            onChange={handleChange}
-            required
-          />
-
-          <div className="form-row">
-            <div className="form-group"></div>
-            <div className="form-group"></div>
+          <div className="contact__direct" data-reveal="stagger">
+            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
+              <i className="fab fa-whatsapp" />
+              <span>
+                <small>WhatsApp</small>Chat with our team
+              </span>
+            </a>
+            <a href={`mailto:${contact.email}`}>
+              <i className="fa fa-envelope" />
+              <span>
+                <small>Email</small>
+                {contact.email}
+              </span>
+            </a>
           </div>
 
-          <div className="button">
-            <button className="btns" type="submit" disabled={loading}>
-              {loading ? "Sending..." : "GET A QUOTE"}
-            </button>
-            {loading && <Spinner />} {/* Conditionally render the spinner */}
+          <div className="contact__units" data-reveal="stagger">
+            {units.map((u) => (
+              <div key={u.no}>
+                <small>{u.no}</small>
+                <p>{u.name}</p>
+                <p className="muted">{u.city}</p>
+              </div>
+            ))}
+          </div>
+        </aside>
+
+        <form className="qform" onSubmit={handleSubmit} data-reveal>
+          <div className="qform__head">
+            <h2>Request a quotation</h2>
+            <p className="muted">All fields are required.</p>
+          </div>
+          <div className="qform__fields">
+            {FIELDS.map((f) => {
+              const Tag = f.textarea ? "textarea" : "input";
+              return (
+                <div className={`field${f.half ? " field--half" : ""}`} key={f.name}>
+                  <Tag
+                    id={f.name}
+                    name={f.name}
+                    type={f.textarea ? undefined : f.type || "text"}
+                    rows={f.textarea ? 4 : undefined}
+                    value={formData[f.name]}
+                    onChange={handleChange}
+                    placeholder=" "
+                    required
+                  />
+                  <label htmlFor={f.name}>{f.label}</label>
+                  <i aria-hidden="true" />
+                  {f.hint && <small className="field__hint">{f.hint}</small>}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="qform__foot">
+            <Magnetic>
+              <button className="pbtn qform__submit" type="submit" disabled={loading}>
+                {loading ? <span className="qform__spinner" aria-hidden="true" /> : null}
+                {loading ? "Sending…" : "Send request"} {!loading && <span className="arrow">→</span>}
+              </button>
+            </Magnetic>
+            <p className={`qform__status${status ? ` is-${status}` : ""}`} role="status" aria-live="polite">
+              {status === "ok" && "Thank you — your request has been sent. We'll be in touch shortly."}
+              {status === "error" && "Sorry, we couldn't send that. Please try again or message us on WhatsApp."}
+            </p>
           </div>
         </form>
       </div>
     </div>
   );
-};
-
-export default ContactUs;
+}

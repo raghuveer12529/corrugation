@@ -1,35 +1,69 @@
-import React, { lazy, Suspense } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import "./App.css";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Footer from "./components/Footer";
 import ErrorBoundary from "./components/ErrorBoundary";
+import Preloader from "./components/Preloader";
+import Cursor from "./components/Cursor";
+import { useSmoothScroll, scrollToTarget, ScrollTrigger } from "./motion";
 
-// Lazy load page components for better performance
 const Home = lazy(() => import("./components/pages/Home"));
 const AboutUs = lazy(() => import("./components/pages/AboutUs"));
-const Customers = lazy(() => import("./components/pages/Customers"));
+const Machinery = lazy(() => import("./components/pages/Customers"));
+const Products = lazy(() => import("./components/pages/Products"));
 const ContactUs = lazy(() => import("./components/ContactUs"));
 
-function App() {
+function Shell() {
+  const location = useLocation();
+  const [loaded, setLoaded] = useState(() => sessionStorage.getItem("smp-loaded") === "1");
+  const [firstRoute] = useState(location.pathname);
+  useSmoothScroll();
+
+  useEffect(() => {
+    scrollToTarget(0, { immediate: true });
+    const t = setTimeout(() => ScrollTrigger.refresh(), 600);
+    return () => clearTimeout(t);
+  }, [location.pathname]);
+
+  const done = () => {
+    sessionStorage.setItem("smp-loaded", "1");
+    setLoaded(true);
+  };
+
+  return (
+    <>
+      {!loaded && <Preloader onDone={done} />}
+      <div className="grain" aria-hidden="true" />
+      <Cursor />
+      {location.pathname !== firstRoute && <div className="route-curtain" key={location.pathname} aria-hidden="true" />}
+      <Navbar ready={loaded} />
+      <main>
+        <Suspense fallback={<div className="loading" />}>
+          <div className="page" key={location.pathname}>
+            <Routes location={location}>
+              <Route path="/" element={<Home ready={loaded} />} />
+              <Route path="/aboutus" element={<AboutUs />} />
+              <Route path="/machinery" element={<Machinery />} />
+              <Route path="/customers" element={<Navigate to="/machinery" replace />} />
+              <Route path="/products" element={<Products />} />
+              <Route path="/contact" element={<ContactUs />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </div>
+        </Suspense>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+export default function App() {
   return (
     <ErrorBoundary>
       <Router>
-        <Navbar />
-        <main>
-          <Suspense fallback={<div className="loading">Loading...</div>}>
-            <Routes>
-              <Route path="/" exact Component={Home} />
-              <Route path="/aboutus" exact Component={AboutUs} />
-              <Route path="/customers" exact Component={Customers} />
-              <Route path="/contact" exact Component={ContactUs} />
-            </Routes>
-          </Suspense>
-        </main>
-        <Footer />
+        <Shell />
       </Router>
     </ErrorBoundary>
   );
 }
-
-export default App;

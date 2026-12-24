@@ -1,97 +1,67 @@
-import React, { memo } from "react";
+import React, { useRef } from "react";
+import { Link } from "react-router-dom";
 import "./Footer.css";
+import { units, contact } from "../data/content";
+import { useReveals } from "../motion";
 
-const Footer = memo(function Footer() {
+export default function Footer() {
+  const ref = useRef(null);
+  useReveals(ref);
 
-  const handleButtonClick = () => {
-    const recipient = process.env.REACT_APP_EMAIL || 'info@srimarutipackagings.com';
-    const subject = 'Enquiry from Website';
-    const body = 'Hi, I would like to know more about...';
-
-    const mailtoLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    window.open(mailtoLink, '_blank', 'noopener,noreferrer');
-  };
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.email)}&su=${encodeURIComponent(
+    "Enquiry from Website"
+  )}&body=${encodeURIComponent("Hi, I would like to know more about...")}`;
 
   return (
-    <div className="footer-container">
-      <div className="footer-content">
-        <div className="footer-grid">
-          <div className="footer-column">
-            <h3>UNIT 1</h3>
-            <p className="unit-name">SRI MARUTI PACKAGINGS</p>
-            <address>
-              Tech Mahindra Road,<br />
-              Bahadurpally,<br />
-              Hyderabad - 500 055,<br />
-              INDIA.
-            </address>
+    <footer className="pfoot on-dark" ref={ref}>
+      <div className="container">
+        <div className="pfoot__top">
+          <div className="pfoot__intro">
+            <p className="eyebrow">Sri Maruti Group</p>
+            <p className="pfoot__tag">Corrugated packaging engineered in India since 1997.</p>
           </div>
-
-          <div className="footer-column">
-            <h3>UNIT 2</h3>
-            <p className="unit-name">SRI MARUTI CORRUGATORS</p>
-            <address>
-              Suraram Village,<br />
-              Quthbulapur Mandal,<br />
-              Hyderabad - 500 055,<br />
-              INDIA.
-            </address>
-          </div>
-
-          <div className="footer-column">
-            <h3>UNIT 3</h3>
-            <p className="unit-name">SRI I S PACKAGING INDUSTRIES</p>
-            <address>
-              Sy. No: 618 & 619, Kalavacharlla Road,<br />
-              Rajanagaram, Rajahmundry,<br />
-              AP - 533 297,<br />
-              INDIA.
-            </address>
+          <nav className="pfoot__nav" aria-label="Footer">
+            <Link to="/aboutus">About</Link>
+            <Link to="/machinery">Machinery</Link>
+            <Link to="/products">Products</Link>
+            <Link to="/contact">Get a quote</Link>
+          </nav>
+          <div className="pfoot__social">
+            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <i className="fab fa-whatsapp" />
+            </a>
+            <a href={gmail} target="_blank" rel="noopener noreferrer" aria-label="Email">
+              <i className="fa fa-envelope" />
+            </a>
+            <a href={contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <i className="fab fa-instagram" />
+            </a>
           </div>
         </div>
 
-        <section className="social-media">
-          <div className="social-media-wrap">
-            <div className="social-icons">
-              <a
-                className="social-icon-link whatsapp"
-                href="https://wa.me/9177776232"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-              >
-                <i className="fab fa-whatsapp" />
-              </a>
-
-              <a
-                className="social-icon-link email"
-                href="#"
-                onClick={(e) => { e.preventDefault(); handleButtonClick(); }}
-                aria-label="Email"
-              >
-                <i className="fa fa-envelope" />
-              </a>
-
-              <a
-                className="social-icon-link instagram"
-                href="https://www.instagram.com/maruti.packagings_"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-              >
-                <i className="fab fa-instagram" />
-              </a>
+        <div className="pfoot__units" data-reveal="stagger">
+          {units.map((u) => (
+            <div key={u.no} className="pfoot__unit">
+              <h3>{u.no}</h3>
+              <p className="pfoot__unit-name">{u.name}</p>
+              <address>
+                {u.address.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </address>
             </div>
-          </div>
-        </section>
+          ))}
+        </div>
       </div>
 
-      <div className="footer-bottom">
+      <div className="pfoot__mark" aria-hidden="true">
+        <span>SRI MARUTI</span>
+      </div>
+
+      <div className="container pfoot__bottom">
+        <p>© {new Date().getFullYear()} Sri Maruti Packagings. All rights reserved.</p>
         <p>Developed by Raghuveer (+91 9299659344)</p>
       </div>
-    </div>
+    </footer>
   );
-});
-
-export default Footer;
+}

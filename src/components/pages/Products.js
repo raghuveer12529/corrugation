@@ -3,7 +3,6 @@ import PageHero from "../PageHero";
 import ProductGrid from "../ProductGrid";
 import BoxSpec from "../home/BoxSpec";
 import { CTA } from "../home/Closing";
-import "../home/home.css";
 import { useReveals } from "../../motion";
 import { products } from "../../data/content";
 

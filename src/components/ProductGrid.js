@@ -1,6 +1,5 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import "./sections.css";
 import ProductArt from "./art/ProductArt";
 
 /** Cards tilt toward the pointer; image floats on a paper panel. */

@@ -1,6 +1,5 @@
 import React, { useRef } from "react";
 import "./AboutUs.css";
-import "../home/home.css";
 import PageHero from "../PageHero";
 import Certifications from "../Certifications";
 import { Units, CTA } from "../home/Closing";

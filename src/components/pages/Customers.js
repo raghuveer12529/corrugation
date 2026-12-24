@@ -2,7 +2,6 @@ import React, { useRef } from "react";
 import PageHero from "../PageHero";
 import ProductGrid from "../ProductGrid";
 import { CTA } from "../home/Closing";
-import "../home/home.css";
 import { useReveals } from "../../motion";
 import { Split } from "../../motion/Split";
 import { machines } from "../../data/content";

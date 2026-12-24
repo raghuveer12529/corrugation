@@ -1,6 +1,5 @@
 import React, { useRef } from "react";
 import { Link } from "react-router-dom";
-import "../home/home.css";
 import Hero from "../home/Hero";
 import Stats from "../home/Stats";
 import Manifesto from "../home/Manifesto";

@@ -1,5 +1,9 @@
 import React, { lazy, Suspense, useEffect, useState } from "react";
 import "./App.css";
+// Shared section styles, loaded once in a fixed order (per-page imports made the
+// production build fail with a CSS "conflicting order" error).
+import "./components/home/home.css";
+import "./components/sections.css";
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";

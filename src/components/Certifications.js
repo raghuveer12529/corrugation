@@ -1,5 +1,4 @@
 import React from "react";
-import "./sections.css";
 import { certifications } from "../data/content";
 
 /** Certificate badges that flip over on hover/focus to explain what each standard covers. */

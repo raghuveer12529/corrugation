@@ -1,5 +1,4 @@
 import React from "react";
-import "./sections.css";
 import { customers } from "../data/content";
 
 const Row = ({ list, reverse }) => (
